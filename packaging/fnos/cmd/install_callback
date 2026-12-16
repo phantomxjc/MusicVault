@@ -1,0 +1,71 @@
+#!/bin/bash
+# 音藏 MusicVault—— 安装完成后执行
+#
+# 本应用基于飞牛上已安装的 a914599611/ro-music 镜像，
+# 在其上叠加音藏 UI（Node 反代壳）。基础镜像来自本地，构建不联网。
+# 这里只做两件事：确认基础镜像在、把一体化镜像构建出来。
+# 构建失败不阻断安装（写日志即可），用户仍可 SSH 手动补构建。
+
+FILE_PATH="${TRIM_APPDEST}/docker/docker-compose.yaml"
+BASE_IMAGE="a914599611/ro-music:latest"
+IMAGE="romusic:1.0.1"
+
+LOG_DIR="${TRIM_PKGVAR}"
+[ -d "$LOG_DIR" ] || LOG_DIR="/tmp"
+LOG_FILE="${LOG_DIR}/build.log"
+
+log () { echo "[$(date +'%Y-%m-%d %H:%M:%S')] $*" >> "$LOG_FILE"; }
+
+compose_cmd () {
+    if docker compose version >/dev/null 2>&1; then
+        docker compose "$@"
+    elif command -v docker-compose >/dev/null 2>&1; then
+        docker-compose "$@"
+    else
+        return 127
+    fi
+}
+
+log "===== install_callback 开始（音藏 MusicVault）====="
+log "作者：软件推手（phantomxjc）；更新请关注微信公众号「软件推手」"
+
+if [ ! -f "$FILE_PATH" ]; then
+    log "找不到 compose 文件（$FILE_PATH），跳过镜像构建"
+    exit 0
+fi
+if ! command -v docker >/dev/null 2>&1; then
+    log "docker 命令不可用，跳过镜像构建"
+    exit 0
+fi
+
+# 一体化基础镜像：把本地 ro 镜像打成本地专用 tag，构建时绝不会联网校验
+if docker image inspect "$BASE_IMAGE" >/dev/null 2>&1; then
+    log "基础镜像 $BASE_IMAGE 已在本地，标记为 ro-base:local"
+    docker tag "$BASE_IMAGE" ro-base:local >> "$LOG_FILE" 2>&1
+elif docker image inspect ro-base:local >/dev/null 2>&1; then
+    log "本地专用 tag ro-base:local 已就绪"
+else
+    log "基础镜像 $BASE_IMAGE 不在本地，尝试拉取（需要能访问镜像源）"
+    docker pull "$BASE_IMAGE" >> "$LOG_FILE" 2>&1 \
+        && docker tag "$BASE_IMAGE" ro-base:local >> "$LOG_FILE" 2>&1 \
+        || log "拉取失败：请确认已安装 ro 或网络可用"
+fi
+
+# 构建一体化镜像
+if docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    log "镜像 $IMAGE 已存在，无需重建"
+else
+    log "构建一体化镜像 $IMAGE ..."
+    if compose_cmd -f "$FILE_PATH" build >> "$LOG_FILE" 2>&1; then
+        log "一体化镜像构建成功"
+    else
+        log "镜像构建失败。可在飞牛 SSH 手动重试："
+        log "  docker compose -f $FILE_PATH build"
+        if [ -n "${TRIM_TEMP_LOGFILE}" ]; then
+            echo "镜像构建未完成，首次启动时应用中心会自动重试。详见 $LOG_FILE" > "${TRIM_TEMP_LOGFILE}"
+        fi
+    fi
+fi
+
+log "===== install_callback 结束 ====="
+exit 0
