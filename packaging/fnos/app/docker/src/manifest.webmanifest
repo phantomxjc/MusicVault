@@ -1,0 +1,13 @@
+{
+  "name": "音藏 · 音乐库",
+  "short_name": "音藏",
+  "description": "音藏 MusicVault · 把喜欢的歌，收进自己的曲库",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "./icon-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
