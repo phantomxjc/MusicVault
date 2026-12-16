@@ -1,0 +1,15 @@
+version: "3.8"
+# 音藏 MusicVault UI：基于本地已有的 a914599611/ro-music:latest 镜像构建（见 src/Dockerfile），全程不联网
+services:
+  romusic:
+    container_name: romusic-ui
+    image: romusic:1.0.1
+    build:
+      context: ./src
+    restart: unless-stopped
+    ports:
+      - "8091:8091"
+    environment:
+      TZ: Asia/Shanghai
+      UI_PORT: "8091"
+      API_TARGET: "http://172.17.0.1:23330"
