@@ -1,0 +1,15 @@
+[
+    {
+        "stepTitle": "音乐库目录",
+        "items": [
+            {
+                "type": "text",
+                "field": "AUTH_PASSWORD",
+                "label": "预留参数，无需填写，保持默认即可",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            }
+        ]
+    }
+]
