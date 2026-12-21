@@ -96,6 +96,28 @@ body{background:#e9ebf3;color:var(--ink);font-family:-apple-system,BlinkMacSyste
 .iconbtn:active{transform:scale(.9)}
 .iconbtn svg{width:16px;height:16px}
 .iconbtn.pick{background:#eef7fb;color:var(--cyan)}
+.iconbtn.play{background:#fff0f4;color:#e0527a}
+.iconbtn.play.on{background:var(--brand);color:#fff}
+/* 试听播放条 */
+.player{position:fixed;left:50%;transform:translateX(-50%) translateY(140%);bottom:78px;width:min(476px,calc(100% - 32px));background:linear-gradient(135deg,#2b2350,#3a2f6b);color:#fff;border-radius:18px;padding:11px 14px;display:flex;align-items:center;gap:11px;z-index:45;box-shadow:0 16px 38px rgba(30,20,70,.4);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.player.show{transform:translateX(-50%) translateY(0)}
+.player .pbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.player .pbtn svg{width:16px;height:16px}
+.player .pinfo{flex:1;min-width:0}
+.player .pname{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pstate{font-size:10px;opacity:.72;margin-top:1px}
+.player .pbar{height:3px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:6px;overflow:hidden}
+.player .pbar i{display:block;height:100%;background:#a99bff;width:0%;transition:width .2s}
+.player .pclose{width:26px;height:26px;border:0;background:transparent;color:rgba(255,255,255,.6);cursor:pointer;flex:none;display:grid;place-items:center}
+.player .pclose svg{width:14px;height:14px}
+/* 试听目录列表 */
+.pv-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3f4f8}
+.pv-item:last-child{border-bottom:0}
+.pv-ico{width:32px;height:32px;border-radius:9px;background:#fff0f4;color:#e0527a;display:grid;place-items:center;flex:none}
+.pv-ico svg{width:15px;height:15px}
+.pv-meta{flex:1;min-width:0}
+.pv-meta b{display:block;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-meta span{font-size:10px;color:var(--ink3)}
 /* 悬浮批量条 */
 .batchbar{position:fixed;left:50%;transform:translateX(-50%) translateY(120px);bottom:92px;width:min(476px,calc(100% - 32px));background:rgba(17,24,39,.94);color:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;z-index:40;box-shadow:0 14px 34px rgba(17,24,39,.3);backdrop-filter:blur(10px);transition:.3s cubic-bezier(.2,.8,.2,1)}
 .batchbar.show{transform:translateX(-50%) translateY(0)}
@@ -169,54 +191,61 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
 .hint{font-size:10px;color:var(--ink3);margin-top:8px;line-height:1.6}
 .mini.danger{background:#fff0f0;color:#e05252}
 .mini.danger:hover{background:#ffe0e0}
-/* 使用介绍入口卡 */
-.entry-about{margin:6px 0 0;display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:linear-gradient(135deg,#5b5bd6,#7a6bef 55%,#4aa8d8);color:#fff;box-shadow:var(--shadow2);cursor:pointer;transition:.2s;position:relative;overflow:hidden}
-.entry-about:after{content:"";position:absolute;width:120px;height:120px;border:26px solid rgba(255,255,255,.08);border-radius:50%;right:-40px;top:-60px}
-.entry-about:active{transform:scale(.985)}
-.ea-ico{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
-.ea-ico svg{width:21px;height:21px}
-.ea-txt{flex:1;min-width:0;position:relative;z-index:1}
-.ea-txt b{display:block;font-size:14px;font-weight:750;margin-bottom:2px}
-.ea-txt span{display:block;font-size:10px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ea-arrow{width:16px;height:16px;transform:rotate(180deg);opacity:.85;flex:none;position:relative;z-index:1}
+/* 个人中心头部 */
+.profile-hero{display:flex;align-items:center;gap:13px;margin:6px 0 16px;padding:17px 18px;border-radius:22px;background:linear-gradient(130deg,#5b5bd6,#7a6bef 55%,#4aa8d8);color:#fff;box-shadow:var(--shadow2);position:relative;overflow:hidden}
+.profile-hero:after{content:"";position:absolute;width:140px;height:140px;border:28px solid rgba(255,255,255,.08);border-radius:50%;right:-48px;top:-64px}
+.ph-logo{width:50px;height:50px;border-radius:14px;overflow:hidden;flex:none;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ph-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.ph-copy{flex:1;min-width:0;position:relative;z-index:1}
+.ph-copy h2{font-size:16px;margin:0;font-weight:750;letter-spacing:-.3px}
+.ph-copy p{font-size:10.5px;margin:3px 0 0;opacity:.85}
+.ph-about{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:.2s}
+.ph-about svg{width:13px;height:13px}
+.ph-about:active{transform:scale(.95)}
 /* 介绍页 */
-.about-top{background:linear-gradient(135deg,#5b5bd6,#7a6bef 52%,#4aa8d8);padding:14px 22px 30px;color:#fff;position:relative;overflow:hidden;border-radius:0 0 30px 30px}
-.about-top:before{content:"";position:absolute;width:200px;height:200px;border:36px solid rgba(255,255,255,.08);border-radius:50%;right:-70px;top:-90px}
-.about-back{position:relative;z-index:2;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:7px 13px 7px 10px;font-size:11px;font-weight:700;font-family:inherit;display:inline-flex;align-items:center;gap:3px;cursor:pointer}
+.about-top{background:linear-gradient(140deg,#5b5bd6,#7a6bef 48%,#4aa8d8);padding:8px 22px 46px;color:#fff;position:relative;overflow:hidden;border-radius:0 0 30px 30px}
+.about-top:before{content:"";position:absolute;width:230px;height:230px;border:40px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-110px}
+.about-top:after{content:"";position:absolute;width:150px;height:150px;border:28px solid rgba(255,255,255,.07);border-radius:50%;left:-80px;bottom:-70px}
+.about-back{position:relative;z-index:3;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:7px 13px 7px 10px;font-size:11px;font-weight:700;font-family:inherit;display:inline-flex;align-items:center;gap:3px;cursor:pointer}
 .about-back svg{width:14px;height:14px}
-.about-hero{text-align:center;position:relative;z-index:1;margin-top:16px}
-.about-logo{width:66px;height:66px;border-radius:18px;overflow:hidden;margin:0 auto 12px;box-shadow:0 12px 28px rgba(0,0,0,.22);background:#fff}
-.about-logo img{width:100%;height:100%;display:block;object-fit:cover}
-.about-avatar{width:72px;height:72px;border-radius:22px;margin:0 auto 13px;background:rgba(255,255,255,.95);color:var(--brand);font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.22);border:3px solid rgba(255,255,255,.5)}
-.about-hero h2{font-size:22px;margin:0 0 5px;font-weight:750;letter-spacing:-.4px}
-.about-hero p{font-size:12px;margin:0;opacity:.88}
-.about-badges{display:flex;gap:7px;justify-content:center;margin-top:14px}
-.about-badges span{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
-.about-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 18px;margin-top:14px;box-shadow:var(--shadow)}
-.about-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--brand);margin-bottom:9px;text-transform:uppercase}
-.about-card p{font-size:12.5px;line-height:1.85;color:var(--ink2);margin:0 0 9px}
+.about-hero{text-align:center;position:relative;z-index:2;margin-top:16px}
+.av-wrap{width:104px;height:104px;margin:6px auto 14px;position:relative}
+.about-avatar{width:104px;height:104px;border-radius:30px;object-fit:cover;display:block;border:4px solid rgba(255,255,255,.92);box-shadow:0 16px 34px rgba(0,0,0,.28);background:#fff}
+.av-wrap:after{content:"";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#34c759;border:4px solid #6f6fe0;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.about-hero h2{font-size:23px;margin:0 0 5px;font-weight:780;letter-spacing:-.4px}
+.about-hero p{font-size:12px;margin:0;opacity:.9}
+.about-badges{display:flex;gap:7px;justify-content:center;margin-top:15px;flex-wrap:wrap}
+.about-badges span{font-size:10px;font-weight:700;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+.pad-about{padding:0 18px 26px;position:relative;z-index:4;margin-top:-24px}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+.about-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--brand);margin-bottom:11px;text-transform:uppercase}
+.about-card p{font-size:13px;line-height:1.95;color:#4b5563;margin:0}
 .about-card p:last-child{margin-bottom:0}
 .about-card b{color:var(--ink);font-weight:750}
-.about-tip{background:linear-gradient(180deg,#fff,#faf9ff);border-color:#e6e3ff}
-.about-sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 11px}
-.about-sec-title span{font-size:15px;font-weight:750;color:var(--ink)}
+.about-quote{margin-top:13px;padding:11px 14px;background:linear-gradient(90deg,#f5f3ff,#faf9ff);border-left:3px solid var(--brand2);border-radius:0 10px 10px 0;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.about-sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 11px}
+.about-sec-title span{font-size:15px;font-weight:760}
 .about-sec-title small{font-size:10px;color:var(--ink3)}
-.about-steps{display:flex;flex-direction:column;gap:10px}
-.about-step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow)}
-.as-num{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.as-body{flex:1;min-width:0}
-.as-body b{font-size:13px;font-weight:750;color:var(--ink)}
-.as-body p{font-size:11.5px;line-height:1.7;color:var(--ink2);margin:5px 0 0}
-.about-ways{display:flex;flex-direction:column;gap:8px}
-.about-way{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px}
-.about-way b{font-size:12.5px;font-weight:750;color:var(--brand);min-width:88px}
-.about-way span{font-size:11px;color:var(--ink2)}
-.about-foot{text-align:center;margin:26px 0 10px;color:var(--ink3)}
-.about-foot-logo{width:44px;height:44px;border-radius:12px;overflow:hidden;margin:0 auto 9px;box-shadow:var(--shadow)}
-.about-foot-logo img{width:100%;height:100%;display:block;object-fit:cover}
-.about-foot p{font-size:12px;color:var(--ink2);margin:0 0 3px;font-weight:700}
-.about-foot span{font-size:10px;display:block}
-.about-sign{margin-top:12px;font-size:11px;color:var(--brand);font-weight:700}
+.about-ways{display:flex;flex-direction:column;gap:9px}
+.about-way{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 14px;box-shadow:var(--shadow);transition:.18s}
+a.about-way:active{transform:scale(.985)}
+.aw-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.aw-ico svg{width:20px;height:20px}
+.aw-wx{background:linear-gradient(135deg,#4ecb72,#25b94f)}
+.aw-gh{background:linear-gradient(135deg,#4b4f56,#24292e)}
+.aw-blog{background:linear-gradient(135deg,#5aa9f0,#2f7fd6)}
+.aw-nav{background:linear-gradient(135deg,#f7a13b,#ec7c21)}
+.aw-txt{flex:1;min-width:0}
+.aw-txt b{display:block;font-size:13px;font-weight:750;margin-bottom:2px}
+.aw-txt span{display:block;font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-arrow{width:16px;height:16px;color:var(--ink3);flex:none}
+.about-static .aw-arrow{opacity:.35}
+.aw-pill{font-size:9px;font-weight:700;color:#25b94f;background:#eafaf0;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.about-foot{text-align:center;margin-top:24px;color:var(--ink3)}
+.about-foot img{width:40px;height:40px;border-radius:11px;box-shadow:var(--shadow);margin-bottom:8px}
+.about-foot p{font-size:11.5px;color:var(--ink2);margin:0 0 3px;font-weight:700}
+.about-foot span{font-size:10px}
+
 /* 音源健康：紧凑行 */
 .hsummary{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .hlegend{margin-left:auto;font-size:9px;color:var(--ink3)}
@@ -242,7 +271,9 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
 .setrow input[type=number]{width:64px;text-align:center}
 .setrow select{max-width:150px}
 /* 底部 Tab */
-.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -8px 24px rgba(17,24,39,.04)}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -8px 24px rgba(17,24,39,.04)}
+.profile-grid{display:grid;grid-template-columns:1fr;gap:0}
+.profile-grid .card{margin:0 0 14px}
 .tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;color:var(--ink3);cursor:pointer;font-size:10px;font-family:inherit;font-weight:600;transition:.2s}
 .tabbar button svg{width:21px;height:21px;stroke-width:1.9}
 .tabbar button.on{color:var(--brand)}
@@ -312,7 +343,9 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
   .side-note code{background:#f3f4fa;color:var(--brand);padding:2px 6px;border-radius:6px;font-size:11px}
   #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
   #p-downloads.active,#p-sources.active{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
-  #p-profile.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  #p-profile.active{display:block}
+  .profile-hero{max-width:560px;margin:0 0 22px}
+  .profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
   #p-downloads .card,#p-sources .card,#p-profile .card{margin:0}
   .batchbar{left:calc(50% + 126px);bottom:26px;width:min(560px,calc(100% - 320px))}
   #toast{bottom:28px}
@@ -367,6 +400,9 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
 <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 <div class="app">
   <header class="topbar">
@@ -449,63 +485,69 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
 
   <!-- 我的 -->
   <section class="page" id="p-profile">
-    <div class="entry-about" data-go="about">
-      <div class="ea-ico"><svg><use href="#i-info"/></svg></div>
-      <div class="ea-txt"><b>关于作者</b><span>软件推手 · 一个爱折腾 NAS 的自建玩家</span></div>
-      <svg class="ea-arrow"><use href="#i-back"/></svg>
+    <div class="profile-hero">
+      <div class="ph-logo"><img src="./logo-new.png" alt=""/></div>
+      <div class="ph-copy"><h2>我的音乐库</h2><p>下载、试听、音源，一切尽在掌握</p></div>
+      <button class="ph-about" data-go="about"><svg><use href="#i-info"/></svg>关于作者</button>
     </div>
-    <div class="card" style="margin-top:6px"><h3>下载偏好</h3><div id="settings"></div><div style="text-align:right;margin-top:12px"><button class="mini" id="btn-save-settings">保存设置</button></div></div>
-    <div class="card"><h3>音源健康</h3><div id="health-last"></div><div id="health-progress"></div><div id="health" class="hint">加载中…</div><div style="text-align:right;margin-top:10px"><button class="mini" id="btn-health">批量测试</button></div><div class="hint">平台名绿字=正常、红字=失效，悬停看原因。</div></div>
-    <div class="card" style="text-align:center;color:var(--ink3);font-size:11px">音藏 MusicVault · 为你的 NAS 而生<br/>下载后自动归入飞牛音乐曲库</div>
+    <div class="profile-grid">
+      <div class="card"><h3>下载偏好</h3><div id="settings"></div><div style="text-align:right;margin-top:12px"><button class="mini" id="btn-save-settings">保存设置</button></div></div>
+      <div class="card"><h3>试听目录 <small style="font-size:10px;color:var(--ink3);font-weight:400">1 小时后自动清理</small></h3><div id="preview-list" class="hint">加载中…</div><div style="text-align:right;margin-top:10px"><button class="mini danger" id="btn-clear-preview">清空试听</button></div></div>
+      <div class="card"><h3>音源健康</h3><div id="health-last"></div><div id="health-progress"></div><div id="health" class="hint">加载中…</div><div style="text-align:right;margin-top:10px"><button class="mini" id="btn-health">批量测试</button></div><div class="hint">平台名绿字=正常、红字=失效，悬停看原因。</div></div>
+    </div>
   </section>
 
-  <!-- 关于作者 -->
+      <!-- 关于作者 -->
   <section class="page" id="p-about">
     <div class="about-top">
       <button class="about-back" data-go="profile"><svg><use href="#i-back"/></svg>返回</button>
       <div class="about-hero">
-        <div class="about-avatar">软</div>
+        <div class="av-wrap"><img class="about-avatar" src="./author-avatar.png" alt="软件推手"/></div>
         <h2>软件推手</h2>
-        <p>一个爱折腾 NAS 的自建玩家</p>
-        <div class="about-badges"><span>独立开发</span><span>NAS 玩家</span><span>开源分享</span></div>
+        <p>好用的软件，值得被更多人看见</p>
+        <div class="about-badges"><span>软件推广</span><span>NAS 玩家</span><span>自建分享</span></div>
       </div>
     </div>
 
-    <div class="pad">
+    <div class="pad-about">
       <div class="about-card">
         <div class="about-kicker">关于我</div>
-        <p>你好，我是<b>软件推手</b>。工作之外喜欢折腾 NAS，把自己用得上的小工具一个个写出来，再分享出去。</p>
-        <p>做东西的出发点很简单：<b>自己先用，好用再给别人</b>。音藏就是这么来的——飞牛音乐没有网络下载，我缺这个功能，就自己补了一个。</p>
+        <p>你好，我是<b>软件推手</b>。工作之余喜欢推广一些好用、实用的软件，也是一个爱折腾、爱玩闹 NAS 的博主。</p>
+        <div class="about-quote">「自己用得顺手，才愿意分享给别人」——这是我做内容和工具的小原则。</div>
       </div>
 
-      <div class="about-sec-title"><span>我在做什么</span><small>自建 · 工具 · 分享</small></div>
-      <div class="about-steps">
-        <div class="about-step"><div class="as-num">1</div><div class="as-body"><b>给 NAS 做应用</b><p>把常用的服务打包成飞牛能直接安装的 FPK，手机、电脑、NAS 都能访问，不用每次自己敲命令。</p></div></div>
-        <div class="about-step"><div class="as-num">2</div><div class="as-body"><b>写自用小工具</b><p>邮箱客户端、音乐下载、去重整理这些琐碎需求，市面上没有顺手的，就自己写一个。</p></div></div>
-        <div class="about-step"><div class="as-num">3</div><div class="as-body"><b>把过程写出来</b><p>踩过的坑、装包的细节、代码的思路，都记在公众号和博客里，方便别人少走弯路。</p></div></div>
-      </div>
-
-      <div class="about-card about-tip">
-        <div class="about-kicker">部分作品</div>
-        <p><b>MailClientWeb</b> · 多邮箱客户端，桌面 / Web / 飞牛三端<br/><b>星尘邮件 StardustMail</b> · 轻量邮箱工具<br/><b>音藏 MusicVault</b> · 你现在用的这个<br/><b>aurora-blog</b> · 自建博客系统</p>
-        <p>源码大多开源在 GitHub，欢迎 star，也欢迎提问题。</p>
-      </div>
-
-      <div class="about-sec-title"><span>怎么找到我</span><small>欢迎交流</small></div>
+      <div class="about-sec-title"><span>找到我</span><small>欢迎交流 · 合作</small></div>
       <div class="about-ways">
-        <div class="about-way"><b>公众号</b><span>软件推手</span></div>
-        <div class="about-way"><b>GitHub</b><span>github.com/phantomxjc</span></div>
-        <div class="about-way"><b>博客</b><span>xjc.ccwu.cc</span></div>
+        <div class="about-way about-static">
+          <div class="aw-ico aw-wx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.2 3C5.2 3 2 5.6 2 8.9c0 1.9 1.1 3.6 2.8 4.7l-.7 2.2 2.5-1.3c.8.2 1.7.4 2.6.4h.7a5.3 5.3 0 0 1-.2-1.4c0-3.3 3.1-5.9 7-5.9h.5C16.8 5.3 13.3 3 9.2 3zM6.6 7.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5.2 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/><path d="M22 14.4c0-2.7-2.6-4.9-5.8-4.9s-5.8 2.2-5.8 4.9 2.6 4.9 5.8 4.9c.7 0 1.4-.1 2-.3l2 1-.5-1.7c1.4-.9 2.3-2.3 2.3-3.9zm-7.7-1.4a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7zm3.8 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg></div>
+          <div class="aw-txt"><b>微信公众号</b><span>软件推手 · 微信内搜索关注</span></div>
+          <span class="aw-pill">搜索关注</span>
+        </div>
+        <a class="about-way" href="https://github.com/phantomxjc" target="_blank" rel="noopener">
+          <div class="aw-ico aw-gh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.81c0 .27.18.58.69.48A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></div>
+          <div class="aw-txt"><b>GitHub</b><span>github.com/phantomxjc</span></div>
+          <svg class="aw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="about-way" href="https://xjc.ccwu.cc" target="_blank" rel="noopener">
+          <div class="aw-ico aw-blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></div>
+          <div class="aw-txt"><b>博客</b><span>xjc.ccwu.cc</span></div>
+          <svg class="aw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+        <a class="about-way" href="https://nav.xo.je" target="_blank" rel="noopener">
+          <div class="aw-ico aw-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></div>
+          <div class="aw-txt"><b>资源站</b><span>nav.xo.je · 软件与音源下载</span></div>
+          <svg class="aw-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
       </div>
 
       <div class="about-foot">
-        <div class="about-foot-logo"><img src="./logo-new.png" alt="音藏"/></div>
+        <img src="./logo-new.png" alt="音藏"/>
         <p>音藏 MusicVault · 为你的 NAS 而生</p>
-        <span>这个小工具，由软件推手制作与维护</span>
-        <div class="about-sign">关注微信公众号：软件推手</div>
+        <span>由 软件推手 制作与维护</span>
       </div>
     </div>
   </section>
+
 
   <nav class="tabbar" id="tabbar">
     <button data-go="home" class="on"><svg><use href="#i-home"/></svg>首页</button>
@@ -513,11 +555,18 @@ textarea.bulk:focus{border-color:var(--brand);background:#fff}
     <button data-go="downloads"><span class="tab-ico"><svg><use href="#i-down"/></svg><span class="dl-badge" id="dl-badge" hidden>0</span></span>下载</button>
     <button data-go="sources"><svg><use href="#i-layer"/></svg>音源</button>
     <button data-go="profile"><svg><use href="#i-user"/></svg>我的</button>
+    <button data-go="about"><svg><use href="#i-info"/></svg>关于</button>
   </nav>
 </div>
 <div class="batchbar" id="batchbar"><span id="batch-count">已选 0 首</span><div style="display:flex;gap:8px"><button class="b1" id="btn-clear">取消</button><button class="b2" id="btn-download">下载</button></div></div>
+<div class="player" id="player">
+  <button class="pbtn" id="p-toggle" title="播放/暂停"><svg><use href="#i-play"/></svg></button>
+  <div class="pinfo"><div class="pname" id="p-name">试听</div><div class="pstate" id="p-state">准备中…</div><div class="pbar"><i id="p-bar"></i></div></div>
+  <button class="pclose" id="p-close" title="关闭"><svg><use href="#i-close"/></svg></button>
+</div>
+<audio id="preview-audio" preload="none"></audio>
 <div id="toast"></div>
 <div id="dl-popups"></div>
-<script src="./app.js?v=31"></script>
+<script src="./app.js?v=34"></script>
 </body>
 </html>
