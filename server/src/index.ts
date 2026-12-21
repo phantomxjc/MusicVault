@@ -12,11 +12,13 @@ import { sourceRoutes } from './routes/sources.js'
 import { playlistRoutes } from './routes/playlists.js'
 import { settingsRoutes } from './routes/settings.js'
 import { healthRoutes } from './routes/health.js'
+import { previewRoutes } from './routes/preview.js'
 import { authRoutes, registerAuthGuard } from './routes/auth.js'
 import { createRateLimiter } from './core/rate-limit.js'
 import { startSmokeScheduler } from './core/smoke/scheduler.js'
 import { sourceEngine } from './core/source-engine/index.js'
 import { downloadQueue } from './core/download/queue.js'
+import { previewManager } from './core/preview/index.js'
 import { wireEvents } from './core/events.js'
 
 async function main(): Promise<void> {
@@ -47,6 +49,7 @@ async function main(): Promise<void> {
   await app.register(playlistRoutes)
   await app.register(settingsRoutes)
   await app.register(healthRoutes)
+  await app.register(previewRoutes)
 
   // Web 后台静态资源（web/ 目录），放最后避免抢占 /api 路由
   await app.register(fastifyStatic, {
@@ -54,7 +57,15 @@ async function main(): Promise<void> {
     prefix: '/',
   })
 
+  // 试听文件静态服务（第二个 static 实例需命名空间，支持 Range 供 audio 拖动）
+  await app.register(fastifyStatic, {
+    root: config.preview.dir,
+    prefix: '/preview/',
+    decorateReply: false,
+  })
+
   startSmokeScheduler() // 冒烟测试定时器
+  previewManager.startScheduler() // 试听文件清理（启动兜底 + 每10分钟）
 
   await app.listen({ host: config.server.host, port: config.server.port })
   logger.info(`Ro server listening on http://${config.server.host}:${config.server.port}`)
