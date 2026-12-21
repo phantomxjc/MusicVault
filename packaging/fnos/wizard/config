@@ -1,0 +1,25 @@
+[
+    {
+        "stepTitle": "存储路径（可选）",
+        "items": [
+            {
+                "type": "text",
+                "field": "MV_DOWNLOAD_DIR",
+                "label": "下载文件保存目录（NAS 上的绝对路径）；留空保持当前设置。",
+                "helpText": "示例：/vol3/1000/影音/NAS音乐",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            },
+            {
+                "type": "text",
+                "field": "MV_PREVIEW_DIR",
+                "label": "试听缓存目录（NAS 上的绝对路径，1 小时后自动清理）；留空保持当前设置。",
+                "helpText": "试听文件会按最后修改时间每小时自动清理，不会混入正式曲库。",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            }
+        ]
+    }
+]
