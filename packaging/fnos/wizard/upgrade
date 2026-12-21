@@ -1,0 +1,58 @@
+[
+    {
+        "stepTitle": "免责声明",
+        "items": [
+            {
+                "type": "tips",
+                "field": "disclaimer_tips",
+                "label": "",
+                "helpText": "<b>音藏 MusicVault · 安装前须知</b><br><br>1. 本应用仅供个人学习与研究使用，请勿用于任何商业用途。<br>2. 应用本身不含任何音源；音源需由您自行导入，作者不提供也不分发任何音源内容，不对音源的合法性与可用性负责。<br>3. 通过本应用获取的音乐，其版权归原权利方所有；请在 24 小时内删除，并支持正版。<br>4. 使用者须遵守所在地区的法律法规；因使用本应用产生的任何责任，由使用者自行承担。<br>5. 本应用为自包含离线包，内置基础镜像，安装/升级时会离线载入并构建（约 1-3 分钟，请耐心等待）。<br><br><b>继续即表示您已阅读并同意以上条款。</b>",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            },
+            {
+                "type": "checkbox",
+                "field": "disclaimer_agree",
+                "label": "我已阅读并同意上述免责声明",
+                "helpText": "",
+                "rules": [
+                    {
+                        "required": true,
+                        "message": "请先勾选同意免责声明"
+                    }
+                ],
+                "options": [
+                    {
+                        "label": "同意",
+                        "value": "yes"
+                    }
+                ],
+                "initValue": ""
+            }
+        ]
+    },
+    {
+        "stepTitle": "存储路径（可选）",
+        "items": [
+            {
+                "type": "text",
+                "field": "MV_DOWNLOAD_DIR",
+                "label": "下载文件保存目录（NAS 上的绝对路径）；留空保持当前设置。",
+                "helpText": "示例：/vol3/1000/影音/NAS音乐",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            },
+            {
+                "type": "text",
+                "field": "MV_PREVIEW_DIR",
+                "label": "试听缓存目录（NAS 上的绝对路径，1 小时后自动清理）；留空保持当前设置。",
+                "helpText": "试听文件会按最后修改时间每小时自动清理，不会混入正式曲库。",
+                "rules": [],
+                "options": [],
+                "initValue": ""
+            }
+        ]
+    }
+]
