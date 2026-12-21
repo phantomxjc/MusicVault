@@ -31,21 +31,21 @@ function safeView() {
       coverSize: config.download.coverSize,
     },
     smokeTest: {
-      enabled: config.smokeTest.enabled,
-      cron: config.smokeTest.cron,
-      keyword: config.smokeTest.keyword,
-      checkLyric: config.smokeTest.checkLyric,
-      checkPic: config.smokeTest.checkPic,
-      alertThreshold: config.smokeTest.alertThreshold,
+      enabled: config.smokeTest?.enabled ?? false,
+      cron: config.smokeTest?.cron ?? '0 8 * * *',
+      keyword: config.smokeTest?.keyword ?? '',
+      checkLyric: config.smokeTest?.checkLyric ?? false,
+      checkPic: config.smokeTest?.checkPic ?? false,
+      alertThreshold: config.smokeTest?.alertThreshold ?? 3,
       alert: {
         bark: {
-          enabled: config.smokeTest.alert.bark.enabled,
-          serverUrl: config.smokeTest.alert.bark.serverUrl,
-          deviceKeySet: !!config.smokeTest.alert.bark.deviceKey,
+          enabled: config.smokeTest?.alert?.bark?.enabled ?? false,
+          serverUrl: config.smokeTest?.alert?.bark?.serverUrl ?? '',
+          deviceKeySet: !!config.smokeTest?.alert?.bark?.deviceKey,
         },
         serverChan: {
-          enabled: config.smokeTest.alert.serverChan.enabled,
-          sendKeySet: !!config.smokeTest.alert.serverChan.sendKey,
+          enabled: config.smokeTest?.alert?.serverChan?.enabled ?? false,
+          sendKeySet: !!config.smokeTest?.alert?.serverChan?.sendKey,
         },
       },
     },
@@ -78,7 +78,7 @@ interface SettingsPatch {
 export async function settingsRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/settings', async () => safeView())
 
-  app.patch<{ Body: SettingsPatch }>('/api/v1/settings', async (req, reply) => {
+  async function applySettings(req: { body?: SettingsPatch }, reply: any) {
     const body = req.body ?? {}
     // 校验若干关键字段
     if (body.download?.concurrency != null) {
@@ -101,7 +101,11 @@ export async function settingsRoutes(app: FastifyInstance): Promise<void> {
     if (body.download?.concurrency != null) downloadQueue.setConcurrency(config.download.concurrency)
     if (body.smokeTest?.cron != null || body.smokeTest?.enabled != null) rescheduleSmoke()
     return safeView()
-  })
+  }
+
+  app.patch<{ Body: SettingsPatch }>('/api/v1/settings', applySettings)
+  // 前端「保存设置」用 POST，兼容同一保存逻辑（历史上只支持 PATCH 导致 404 Not Found）
+  app.post<{ Body: SettingsPatch }>('/api/v1/settings', applySettings)
 
   // 随机生成一个新的 API Key：存盘并「仅此一次」在响应里返回明文。
   // 之后任何 GET /settings 都只能看到 apiKeySet=true，拿不到明文。
