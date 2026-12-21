@@ -24,6 +24,7 @@ export interface RoConfig {
     coverSize: number
   }
   sources: { dir: string; hotReload: boolean }
+  preview: { dir: string; ttlSeconds: number; quality: '320k' | '128k' }
   rateLimit: { enabled: boolean; windowMs: number; max: number }
   smokeTest: {
     enabled: boolean
@@ -57,6 +58,23 @@ export function loadConfig(): RoConfig {
   // 相对路径统一相对项目根目录解析
   cfg.download.dir = path.resolve(ROOT_DIR, cfg.download.dir)
   cfg.sources.dir = path.resolve(ROOT_DIR, cfg.sources.dir)
+  if (cfg.preview) {
+    cfg.preview.dir = path.resolve(ROOT_DIR, cfg.preview.dir)
+    if (!cfg.preview.ttlSeconds) cfg.preview.ttlSeconds = 3600
+    if (!cfg.preview.quality) cfg.preview.quality = '128k'
+  }
+  // smokeTest 缺省结构补全，避免旧配置缺 alert 时读取报错
+  if (!cfg.smokeTest) cfg.smokeTest = {} as RoConfig['smokeTest']
+  const st = cfg.smokeTest
+  if (st.enabled == null) st.enabled = false
+  if (st.cron == null) st.cron = '0 8 * * *'
+  if (st.keyword == null) st.keyword = ''
+  if (st.checkLyric == null) st.checkLyric = true
+  if (st.checkPic == null) st.checkPic = true
+  if (st.alertThreshold == null) st.alertThreshold = 3
+  if (!st.alert) st.alert = {} as RoConfig['smokeTest']['alert']
+  if (!st.alert.bark) st.alert.bark = { enabled: false, serverUrl: '', deviceKey: '' }
+  if (!st.alert.serverChan) st.alert.serverChan = { enabled: false, sendKey: '' }
   return cfg
 }
 
@@ -65,6 +83,7 @@ export function saveConfig(cfg: RoConfig): void {
   const out = JSON.parse(JSON.stringify(cfg)) as RoConfig
   out.download.dir = path.relative(ROOT_DIR, cfg.download.dir) || cfg.download.dir
   out.sources.dir = path.relative(ROOT_DIR, cfg.sources.dir) || cfg.sources.dir
+  if (out.preview?.dir) out.preview.dir = path.relative(ROOT_DIR, cfg.preview.dir) || cfg.preview.dir
   fs.writeFileSync(CONFIG_PATH, YAML.stringify(out), 'utf8')
 }
 
@@ -79,6 +98,7 @@ export function patchConfig(patch: DeepPartial<RoConfig>): RoConfig {
   // 路径字段重新解析为绝对路径
   config.download.dir = path.resolve(ROOT_DIR, config.download.dir)
   config.sources.dir = path.resolve(ROOT_DIR, config.sources.dir)
+  if (config.preview?.dir) config.preview.dir = path.resolve(ROOT_DIR, config.preview.dir)
   saveConfig(config)
   return config
 }
