@@ -1,5 +1,5 @@
 appname               = romusic
-version               = 1.0.5
+version               = 1.2.6
 display_name          = 音藏
 desc                  = 音藏 MusicVault · 聚合多平台音乐搜索下载，自动归入飞牛音乐曲库。作者：软件推手
 platform              = all
@@ -13,4 +13,4 @@ desktop_uidir         = ui
 desktop_applaunchname = romusic.Application
 checkport             = false
 disable_authorization_path = true
-changelog             = v1.0.5 新增「关于作者」页：介绍软件推手的身份、在做的方向、部分作品与联系方式（公众号/GitHub/博客）
+changelog             = v1.2.6 修复已装应用点更新时看不到向导：免责声明+下载/试听路径写进安装/更新/应用设置三个入口并写入 .env；继承 v1.2.5 离线自包含镜像、我的页重排、关于作者页、128k 试听
